@@ -1,0 +1,10 @@
+[
+    {
+        "codigo": "456",
+        "nombre": "volvo",
+        "modelo": "cadilac",
+        "horas_uso": 36000.0,
+        "area_asignada": "4",
+        "estado": "En mantenimiento"
+    }
+]
