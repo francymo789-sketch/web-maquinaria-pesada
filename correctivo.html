@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Correctivo{% endblock %}
+{% block heading %}Mantenimiento correctivo{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Registro de fallas</h2>
+    <form method="post" class="form-grid">
+        <label>Codigo correctivo<input name="codigo_correctivo" placeholder="MC-0001"></label>
+        <label>Codigo equipo<input name="codigo_equipo" placeholder="EXC-001"></label>
+        <label>Fecha reporte<input name="fecha_reporte" placeholder="22/07/2026"></label>
+        <label>Prioridad<select name="prioridad"><option>Baja</option><option>Media</option><option>Alta</option><option>Critica</option></select></label>
+        <label>Estado<select name="estado"><option>Reportado</option><option>En proceso</option><option>Resuelto</option><option>Cancelado</option></select></label>
+        <label>Responsable<input name="responsable" placeholder="Tecnico"></label>
+        <label>Fecha solucion<input name="fecha_solucion" placeholder="23/07/2026"></label>
+        <label>Costo<input name="costo" value="0"></label>
+        <label class="wide">Descripcion de falla<textarea name="descripcion"></textarea></label>
+        <label class="wide">Solucion<textarea name="solucion"></textarea></label>
+        <div class="actions">
+            <button class="primary" name="accion" value="registrar">Registrar</button>
+            <button class="secondary" name="accion" value="buscar">Buscar</button>
+            <button class="secondary" name="accion" value="estado">Cambiar estado</button>
+            <button class="secondary" name="accion" value="resolver">Marcar resuelto</button>
+        </div>
+    </form>
+</section>
+{% if correctivo_encontrado %}
+<section class="result-card"><strong>{{ correctivo_encontrado.codigo_correctivo }}</strong><span>{{ correctivo_encontrado.codigo_equipo }} - {{ estado_correctivo_pantalla(correctivo_encontrado.estado) }}</span></section>
+{% endif %}
+<section class="panel">
+    <h2>Correctivos registrados</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Codigo</th><th>Equipo</th><th>Reporte</th><th>Prioridad</th><th>Estado</th><th>Solucion</th><th>Costo</th></tr></thead>
+            <tbody>
+            {% for item in correctivos %}
+                <tr><td>{{ item.codigo_correctivo }}</td><td>{{ item.codigo_equipo }}</td><td>{{ fecha_pantalla(item.fecha_reporte) }}</td><td>{{ item.prioridad }}</td><td><span class="pill">{{ estado_correctivo_pantalla(item.estado) }}</span></td><td>{{ item.solucion|default("") }}</td><td>S/ {{ item.costo|default(0) }}</td></tr>
+            {% else %}
+                <tr><td colspan="7" class="empty">No hay correctivos registrados.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

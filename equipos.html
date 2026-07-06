@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Equipos{% endblock %}
+{% block heading %}Gestion de equipos{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Formulario de equipo</h2>
+    <form method="post" class="form-grid">
+        <label>Codigo<input name="codigo" required placeholder="EXC-001"></label>
+        <label>Nombre<input name="nombre" placeholder="Excavadora"></label>
+        <label>Modelo<input name="modelo" placeholder="CAT 320"></label>
+        <label>Area asignada<input name="area_asignada" placeholder="Zona norte"></label>
+        <label>Horas de uso<input name="horas_uso" placeholder="1250"></label>
+        <label>Estado
+            <select name="estado">
+                <option>Operativo</option>
+                <option>En mantenimiento preventivo</option>
+                <option>En mantenimiento correctivo</option>
+                <option>Fuera de servicio</option>
+            </select>
+        </label>
+        <div class="actions">
+            <button class="primary" name="accion" value="registrar">Registrar</button>
+            <button class="secondary" name="accion" value="buscar">Buscar</button>
+            <button class="secondary" name="accion" value="actualizar">Actualizar</button>
+        </div>
+    </form>
+</section>
+{% if equipo_encontrado %}
+<section class="result-card">
+    <strong>{{ equipo_encontrado.codigo }}</strong>
+    <span>{{ equipo_encontrado.nombre }} - {{ equipo_encontrado.modelo }} - {{ equipo_encontrado.estado }}</span>
+</section>
+{% endif %}
+<section class="panel">
+    <h2>Equipos registrados</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Codigo</th><th>Nombre</th><th>Modelo</th><th>Area</th><th>Horas</th><th>Estado</th></tr></thead>
+            <tbody>
+            {% for equipo in equipos %}
+                <tr><td>{{ equipo.codigo }}</td><td>{{ equipo.nombre }}</td><td>{{ equipo.modelo }}</td><td>{{ equipo.area_asignada }}</td><td>{{ equipo.horas_uso }}</td><td><span class="pill">{{ equipo.estado }}</span></td></tr>
+            {% else %}
+                <tr><td colspan="6" class="empty">No hay equipos registrados.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

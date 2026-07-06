@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Sistema de maquinaria{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark">SM</span>
+            <div>
+                <strong>Maquinaria</strong>
+                <small>Gestion operativa</small>
+            </div>
+        </div>
+        <nav class="nav">
+            <a class="{{ 'active' if active == 'inicio' else '' }}" href="{{ url_for('inicio') }}">Inicio</a>
+            <a class="{{ 'active' if active == 'equipos' else '' }}" href="{{ url_for('vista_equipos') }}">Equipos</a>
+            <a class="{{ 'active' if active == 'preventivo' else '' }}" href="{{ url_for('vista_preventivo') }}">Preventivo</a>
+            <a class="{{ 'active' if active == 'correctivo' else '' }}" href="{{ url_for('vista_correctivo') }}">Correctivo</a>
+            <a class="{{ 'active' if active == 'stock' else '' }}" href="{{ url_for('vista_stock') }}">Inventario</a>
+            <a class="{{ 'active' if active == 'reportes' else '' }}" href="{{ url_for('vista_reportes') }}">Reportes</a>
+        </nav>
+        <a class="logout" href="{{ url_for('logout') }}">Cerrar sesion</a>
+    </aside>
+    <main class="content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Sistema de Gestion de Maquinaria Pesada</p>
+                <h1>{% block heading %}Panel principal{% endblock %}</h1>
+            </div>
+        </header>
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% if mensajes %}
+                <section class="messages">
+                    {% for categoria, mensaje in mensajes %}
+                        <div class="message {{ categoria }}">{{ mensaje }}</div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+</body>
+</html>

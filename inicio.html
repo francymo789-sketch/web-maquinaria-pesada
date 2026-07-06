@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block heading %}Panel principal{% endblock %}
+{% block content %}
+<section class="cards">
+    <article class="card"><span>Total equipos</span><strong>{{ resumen.total_equipos }}</strong></article>
+    <article class="card"><span>Operativos</span><strong>{{ resumen.equipos_por_estado.get("Operativo", 0) }}</strong></article>
+    <article class="card"><span>En mantenimiento</span><strong>{{ resumen.equipos_por_estado.get("En mantenimiento", 0) }}</strong></article>
+    <article class="card danger"><span>Fuera de servicio</span><strong>{{ resumen.equipos_por_estado.get("Fuera de servicio", 0) }}</strong></article>
+    <article class="card"><span>Preventivos</span><strong>{{ resumen.total_preventivos }}</strong></article>
+    <article class="card"><span>Correctivos</span><strong>{{ resumen.total_correctivos }}</strong></article>
+    <article class="card warning"><span>Stock bajo</span><strong>{{ resumen.repuestos_bajo_stock }}</strong></article>
+    <article class="card"><span>Valor inventario</span><strong>S/ {{ "%.2f"|format(resumen.valor_total_stock) }}</strong></article>
+</section>
+<section class="panel">
+    <h2>Accesos rapidos</h2>
+    <div class="quick-actions">
+        <a href="{{ url_for('vista_equipos') }}">Registrar equipo</a>
+        <a href="{{ url_for('vista_preventivo') }}">Programar preventivo</a>
+        <a href="{{ url_for('vista_correctivo') }}">Registrar correctivo</a>
+        <a href="{{ url_for('vista_stock') }}">Gestionar inventario</a>
+    </div>
+</section>
+{% endblock %}

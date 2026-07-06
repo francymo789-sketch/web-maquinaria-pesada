@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Inventario{% endblock %}
+{% block heading %}Inventario de repuestos{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Gestion de repuestos</h2>
+    <form method="post" class="form-grid">
+        <label>Codigo<input name="codigo" placeholder="REP-001"></label>
+        <label>Nombre<input name="nombre" placeholder="Filtro"></label>
+        <label>Cantidad<input name="cantidad" value="0"></label>
+        <label>Stock minimo<input name="stock_minimo" value="0"></label>
+        <label>Precio unitario<input name="precio" value="0"></label>
+        <label>Movimiento<input name="movimiento" value="0"></label>
+        <label class="wide">Descripcion<textarea name="descripcion"></textarea></label>
+        <div class="actions">
+            <button class="primary" name="accion" value="registrar">Registrar</button>
+            <button class="secondary" name="accion" value="buscar">Buscar</button>
+            <button class="secondary" name="accion" value="actualizar">Actualizar</button>
+            <button class="secondary" name="accion" value="entrada">Entrada</button>
+            <button class="danger-btn" name="accion" value="salida">Salida</button>
+        </div>
+    </form>
+</section>
+{% if repuesto_encontrado %}
+<section class="result-card"><strong>{{ repuesto_encontrado.codigo_repuesto }}</strong><span>{{ repuesto_encontrado.nombre }} - stock {{ repuesto_encontrado.cantidad }}</span></section>
+{% endif %}
+<section class="panel">
+    <div class="section-header"><h2>Inventario</h2><span>{{ bajos|length }} repuestos en stock bajo</span></div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Codigo</th><th>Nombre</th><th>Cantidad</th><th>Minimo</th><th>Precio</th><th>Valor total</th><th>Situacion</th></tr></thead>
+            <tbody>
+            {% for item in repuestos %}
+                {% set bajo = item.cantidad|int <= item.stock_minimo|int %}
+                <tr class="{{ 'low-stock' if bajo else '' }}"><td>{{ item.codigo_repuesto }}</td><td>{{ item.nombre }}</td><td>{{ item.cantidad }}</td><td>{{ item.stock_minimo }}</td><td>S/ {{ item.precio_unitario }}</td><td>S/ {{ "%.2f"|format((item.cantidad|int) * (item.precio_unitario|float)) }}</td><td>{{ "Stock bajo" if bajo else "Disponible" }}</td></tr>
+            {% else %}
+                <tr><td colspan="7" class="empty">No hay repuestos registrados.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

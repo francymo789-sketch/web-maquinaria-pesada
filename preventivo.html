@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Preventivo{% endblock %}
+{% block heading %}Mantenimiento preventivo{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Programacion y seguimiento</h2>
+    <form method="post" class="form-grid">
+        <label>Codigo mantenimiento<input name="codigo_mantenimiento" placeholder="MP-0001"></label>
+        <label>Codigo equipo<input name="codigo_equipo" placeholder="EXC-001"></label>
+        <label>Fecha programada<input name="fecha_programada" placeholder="20/07/2026"></label>
+        <label>Tipo servicio<input name="tipo_servicio" placeholder="Cambio de aceite"></label>
+        <label>Responsable<input name="responsable" placeholder="Area de mantenimiento"></label>
+        <label>Costo<input name="costo" value="0"></label>
+        <label class="wide">Descripcion<textarea name="descripcion" placeholder="Detalle del servicio preventivo"></textarea></label>
+        <label>Fecha realizada<input name="fecha_realizada" placeholder="21/07/2026"></label>
+        <label class="wide">Observaciones<textarea name="observaciones"></textarea></label>
+        <div class="actions">
+            <button class="primary" name="accion" value="programar">Programar</button>
+            <button class="secondary" name="accion" value="buscar">Buscar</button>
+            <button class="secondary" name="accion" value="iniciar">Iniciar</button>
+            <button class="secondary" name="accion" value="finalizar">Finalizar</button>
+            <button class="danger-btn" name="accion" value="cancelar">Cancelar</button>
+        </div>
+    </form>
+</section>
+{% if mantenimiento_encontrado %}
+<section class="result-card"><strong>{{ mantenimiento_encontrado.codigo_mantenimiento }}</strong><span>{{ mantenimiento_encontrado.codigo_equipo }} - {{ estado_preventivo_pantalla(mantenimiento_encontrado.estado) }}</span></section>
+{% endif %}
+<section class="panel">
+    <h2>Mantenimientos registrados</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Codigo</th><th>Equipo</th><th>Programada</th><th>Servicio</th><th>Estado</th><th>Realizada</th><th>Costo</th></tr></thead>
+            <tbody>
+            {% for item in mantenimientos %}
+                <tr><td>{{ item.codigo_mantenimiento }}</td><td>{{ item.codigo_equipo }}</td><td>{{ fecha_pantalla(item.fecha_programada) }}</td><td>{{ item.tipo_servicio }}</td><td><span class="pill">{{ estado_preventivo_pantalla(item.estado) }}</span></td><td>{{ fecha_pantalla(item.fecha_realizada) }}</td><td>S/ {{ item.costo|default(0) }}</td></tr>
+            {% else %}
+                <tr><td colspan="7" class="empty">No hay mantenimientos registrados.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

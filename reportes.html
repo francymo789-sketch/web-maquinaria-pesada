@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Reportes{% endblock %}
+{% block heading %}Reportes e indicadores{% endblock %}
+{% block content %}
+<section class="cards">
+    <article class="card"><span>Total equipos</span><strong>{{ resumen.total_equipos }}</strong></article>
+    <article class="card"><span>Equipos operativos</span><strong>{{ resumen.equipos_por_estado.get("Operativo", 0) }}</strong></article>
+    <article class="card warning"><span>Stock bajo</span><strong>{{ resumen.repuestos_bajo_stock }}</strong></article>
+    <article class="card danger"><span>Correctivos criticos</span><strong>{{ resumen.correctivos_prioridad_critica }}</strong></article>
+    <article class="card"><span>Valor inventario</span><strong>S/ {{ "%.2f"|format(resumen.valor_total_stock) }}</strong></article>
+    <article class="card"><span>Costo preventivo</span><strong>S/ {{ "%.2f"|format(resumen.costo_total_preventivos) }}</strong></article>
+    <article class="card"><span>Costo correctivo</span><strong>S/ {{ "%.2f"|format(resumen.costo_total_correctivos) }}</strong></article>
+    <article class="card"><span>Costo total</span><strong>S/ {{ "%.2f"|format(resumen.costo_total_mantenimiento) }}</strong></article>
+</section>
+<section class="panel">
+    <div class="section-header"><h2>Resumen general</h2><a class="button-link" href="{{ url_for('exportar_reporte') }}">Exportar CSV</a></div>
+    <div class="table-wrap">
+        <table>
+            <tbody>
+                <tr><th>Preventivos programados</th><td>{{ resumen.preventivos_por_estado.get("Programado", 0) }}</td></tr>
+                <tr><th>Preventivos finalizados</th><td>{{ resumen.preventivos_por_estado.get("Completado", 0) }}</td></tr>
+                <tr><th>Correctivos abiertos</th><td>{{ resumen.correctivos_abiertos }}</td></tr>
+                <tr><th>Equipos fuera de servicio</th><td>{{ resumen.equipos_por_estado.get("Fuera de servicio", 0) }}</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+<section class="panel">
+    <h2>Repuestos con stock bajo</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Codigo</th><th>Nombre</th><th>Cantidad</th><th>Minimo</th></tr></thead>
+            <tbody>
+            {% for item in stock_bajo %}
+                <tr><td>{{ item.codigo_repuesto }}</td><td>{{ item.nombre }}</td><td>{{ item.cantidad }}</td><td>{{ item.stock_minimo }}</td></tr>
+            {% else %}
+                <tr><td colspan="4" class="empty">No hay repuestos con stock bajo.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
